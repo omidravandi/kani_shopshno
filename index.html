@@ -36,7 +36,6 @@ footer{text-align:center;background:#f6e6ef;padding:25px;color:#69465c;line-heig
 .whatsapp{background:#25D366}
 .call{background:#a84f80}
 .notice{background:#fff4f8;padding:15px;border-radius:12px;line-height:2;overflow-wrap:anywhere}
-@media(max-width:600px){.row{grid-template-columns:1fr}.brand{font-size:30px}}
 </style>
 </head>
 
@@ -82,13 +81,14 @@ footer{text-align:center;background:#f6e6ef;padding:25px;color:#69465c;line-heig
 </section>
 
 <section id="checkout" class="panel">
-<h2>ثبت سفارش</h2>
+<h2>ثبت سفارش و پرداخت</h2>
 
 <div class="notice">
-<b>صاحب کارت:</b> کانی روندی<br>
-<b>شماره کارت:</b>
-<span id="cardNumber">شماره کارت هنوز ثبت نشده</span>
-<button class="btn" onclick="copyCard()">کپی شماره کارت</button>
+<b>نام صاحب کارت:</b> کانی روندی<br>
+<b>شماره کارت:</b><br>
+<span id="cardNumber" dir="ltr">6219861355609842</span>
+<br><br>
+<button class="btn" type="button" onclick="copyCard()">کپی شماره کارت</button>
 </div>
 
 <form id="orderForm">
@@ -111,13 +111,13 @@ footer{text-align:center;background:#f6e6ef;padding:25px;color:#69465c;line-heig
 <section id="about" class="panel">
 <h2>درباره کانی 💗</h2>
 <p>کانی شاپ شنو؛ همراه شما برای انتخاب کیف، کفش و پوشاک.</p>
-<a class="btn" href="https://instagram.com/kani_shopshno" target="_blank">اینستاگرام کانی</a>
+<a class="btn" href="https://instagram.com/kani_shopshno" target="_blank" rel="noopener">اینستاگرام کانی</a>
 </section>
 
 </main>
 
 <div class="contact">
-<a class="whatsapp" href="https://wa.me/989148710540" target="_blank">واتساپ 💬</a>
+<a class="whatsapp" href="https://wa.me/989148710540" target="_blank" rel="noopener">واتساپ 💬</a>
 <a class="call" href="tel:09148710540">تماس تلفنی 📞</a>
 </div>
 
@@ -154,7 +154,7 @@ document.getElementById('productGrid').innerHTML=list.map(p=>`
 <h3>${p.name}</h3>
 <p>${p.desc}</p>
 <div class="price">${p.price>0?toman(p.price)+' تومان':'قیمت به‌زودی'}</div>
-<button class="btn" onclick="addToCart(${p.id})" ${p.price<=0?'disabled':''}>افزودن به سبد خرید</button>
+<button class="btn" onclick="addToCart(${p.id})" ${p.price<=0?'disabled style="opacity:.5"':''}>افزودن به سبد خرید</button>
 </div>
 </article>
 `).join('');
@@ -198,13 +198,28 @@ saveCart();
 }
 
 function copyCard(){
-const card=document.getElementById('cardNumber').textContent;
-if(card.includes('هنوز')){
-alert('شماره کارت هنوز ثبت نشده است.');
-return;
-}
+const card='6219861355609842';
+if(navigator.clipboard && window.isSecureContext){
 navigator.clipboard.writeText(card)
-.then(()=>alert('شماره کارت کپی شد.'));
+.then(()=>alert('شماره کارت کپی شد.'))
+.catch(()=>fallbackCopy(card));
+}else{
+fallbackCopy(card);
+}
+}
+
+function fallbackCopy(card){
+const box=document.createElement('textarea');
+box.value=card;
+document.body.appendChild(box);
+box.select();
+try{
+document.execCommand('copy');
+alert('شماره کارت کپی شد.');
+}catch(e){
+alert('لطفاً شماره کارت را دستی کپی کنید: '+card);
+}
+box.remove();
 }
 
 document.getElementById('orderForm').addEventListener('submit',e=>{
