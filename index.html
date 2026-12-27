@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a85b8c">
 <title>KANI | کانی شاپ شنو</title>
-<style>
+.contact-buttons{
+position:fixed;
+bottom:15px;
+left:12px;
+z-index:99;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+.contact-buttons a{
+padding:12px 17px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 3px 12px #0002;
+text-align:center;
+}
+.whatsapp{background:#25D366}
+.call{background:#a84f80}<style>
 :root{--pink:#f5dce9;--rose:#a84f80;--deep:#60334f;--cream:#fffafc;--muted:#806b78}
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:#382b33}
 header{background:linear-gradient(120deg,#f6dce9,#e9dafa);padding:24px 16px 18px;text-align:center}
@@ -25,7 +44,14 @@ nav a,nav button{border:0;background:#f8eaf1;color:var(--deep);padding:10px 15px
 input,textarea{width:100%;padding:12px;border:1px solid #e6d5df;border-radius:10px;font:inherit;margin:7px 0 12px;background:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cart-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f1e7ec;padding:10px 0}
 .small{font-size:13px;color:var(--muted);line-height:1.9}.notice{background:#fff4f8;border-radius:12px;padding:12px;line-height:2}
-footer{text-align:center;background:#f6e6ef;color:#69465c;padding:22px;line-height:2}
+<div class="contact-buttons">
+<a class="whatsapp"
+href="https://wa.me/989148710540"
+target="_blank">واتساپ 💬</a>
+
+<a class="call"
+href="tel:09148710540">تماس تلفنی 📞</a>
+</div>footer{text-align:center;background:#f6e6ef;color:#69465c;padding:22px;line-height:2}
 @media(max-width:600px){.row{grid-template-columns:1fr}.brand{font-size:28px}}
 </style>
 </head>
@@ -97,31 +123,35 @@ const PRODUCTS = [
 let cart=[];
 const toman=n=>Number(n).toLocaleString('fa-IR');
 function renderProducts(list=PRODUCTS){
- document.getElementById('productGrid').innerHTML=list.map(p=>`
- <article class="card"><div class="photo">عکس محصول ${p.id} را جایگزین کنید</div>
- <div class="info"><h3>${p.name}</h3><div class="small">${p.desc}</div>
- <div class="price">${p.price? toman(p.price)+' تومان':'قیمت وارد نشده'}</div>
- <button class="btn" onclick="addToCart(${p.id})" ${p.price<=0?'disabled style="opacity:.5"':''}>افزودن به سبد خرید</button></div></article>`).join('');
+ document.getElementById('orderForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+if(!cart.length){
+alert('ابتدا محصولی به سبد خرید اضافه کنید.');
+return;
 }
-function filterProducts(cat){renderProducts(cat==='همه'?PRODUCTS:PRODUCTS.filter(p=>p.category===cat))}
-function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p||p.price<=0)return;const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});renderCart()}
-function changeQty(id,delta){const x=cart.find(p=>p.id===id);if(x)x.qty+=delta;cart=cart.filter(p=>p.qty>0);renderCart()}
-function renderCart(){
- document.getElementById('count').textContent=toman(cart.reduce((s,p)=>s+p.qty,0));
- document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="cart-line"><span>${p.name} × ${toman(p.qty)}</span><span>${toman(p.price*p.qty)} تومان <button onclick="changeQty(${p.id},-1)">−</button> <button onclick="changeQty(${p.id},1)">+</button></span></div>`).join(''):'سبد خرید شما هنوز خالی است.';
- document.getElementById('total').textContent=toman(cart.reduce((s,p)=>s+p.price*p.qty,0));
-}
-document.getElementById('orderForm').addEventListener('submit',e=>{
- e.preventDefault();
- if(!cart.length){alert('ابتدا محصولی به سبد خرید اضافه کنید.');return}
- const lines=cart.map(p=>`${p.name} × ${p.qty} = ${toman(p.price*p.qty)} تومان`).join('\n');
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const msg=`سفارش جدید کانی شاپ شنو\nنام: ${customer.value}\nتماس: ${phone.value}\nآدرس: ${address.value}\nمحصولات:\n${lines}\nمبلغ کل: ${toman(total)} تومان\nتوضیحات: ${notes.value}\nروش پرداخت: کارت‌به‌کارت به نام کانی روندی`;
- document.getElementById('orderResult').textContent='اطلاعات سفارش آماده شد. آن را کپی کنید و برای فروشگاه بفرستید. پس از افزودن شماره واتساپ فروشگاه، این بخش به ارسال مستقیم وصل می‌شود.';
- const box=document.createElement('textarea');box.value=msg;box.style.height='190px';document.getElementById('orderResult').appendChild(box);
- const copy=document.createElement('button');copy.className='btn';copy.textContent='کپی متن سفارش';copy.onclick=()=>{box.select();document.execCommand('copy');copy.textContent='کپی شد';};document.getElementById('orderResult').appendChild(copy);
+
+const lines=cart.map(p=>
+`${p.name} × ${p.qty} = ${toman(p.price*p.qty)} تومان`
+).join('\n');
+
+const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+const msg=`سلام، سفارش جدید از کانی شاپ شنو
+
+نام: ${document.getElementById('customer').value}
+تماس: ${document.getElementById('phone').value}
+آدرس: ${document.getElementById('address').value}
+
+محصولات:
+${lines}
+
+مبلغ کل: ${toman(total)} تومان
+
+توضیحات:
+${document.getElementById('notes').value}`;
+
+const url='https://wa.me/989148710540?text='+encodeURIComponent(msg);
+
+window.open(url,'_blank');
 });
-renderProducts();renderCart();
-</script>
-</body>
-</html>
