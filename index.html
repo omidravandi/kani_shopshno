@@ -2,432 +2,85 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#542b36">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KANI | کانی شاپ شنو</title>
 
 <style>
-:root{
---wine:#542b36;
---gold:#c5a36a;
---cream:#faf6ef;
---white:#fff;
---text:#35272a;
-}
-
 *{box-sizing:border-box}
-
 body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:var(--cream);
-color:var(--text);
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#faf6ef;
+ color:#40232b;
 }
-
+:root{
+ --wine:#542b36;
+ --wine2:#713c49;
+ --gold:#c5a36a;
+ --cream:#faf6ef;
+}
+a{text-decoration:none;color:inherit}
 header{
-background:var(--wine);
-color:white;
-text-align:center;
-padding:35px 15px;
-border-bottom:4px solid var(--gold);
+ background:linear-gradient(120deg,#542b36,#783e4c);
+ color:white;
+ padding:22px 15px 30px;
+ text-align:center;
 }
-
-.brand{
-font-family:Georgia,serif;
-font-size:52px;
-letter-spacing:7px;
-color:var(--gold);
-font-weight:bold;
+.logo{
+ font-family:Georgia,serif;
+ font-size:43px;
+ color:#e4c58c;
+ letter-spacing:5px;
+ font-weight:bold;
 }
-
-.subtitle{
-margin-top:12px;
-font-size:14px;
-color:#f5e8d1;
-}
-
+.subtitle{font-size:13px;color:#f4dfbd;margin-top:8px}
 nav{
-display:flex;
-justify-content:center;
-gap:12px;
-flex-wrap:wrap;
-background:white;
-padding:15px;
-position:sticky;
-top:0;
-z-index:5;
-box-shadow:0 3px 12px #0000000c;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:14px 8px;
+ background:#fff;
+ box-shadow:0 3px 12px #0000000c;
+ position:sticky;
+ top:0;
+ z-index:5;
 }
-
 nav a{
-text-decoration:none;
-color:var(--wine);
-padding:10px 15px;
-font-size:14px;
+ font-size:13px;
+ padding:9px 13px;
+ border-radius:20px;
+ color:#542b36;
 }
-
-nav a:hover{
-color:var(--gold);
-}
-
+nav a:hover{background:#f2e6d3}
 .hero{
-margin:25px auto;
-max-width:1100px;
-padding:55px 20px;
-text-align:center;
-background:linear-gradient(135deg,#542b36,#81515a);
-color:white;
-border-radius:5px;
+ margin:22px 15px;
+ padding:38px 20px;
+ border-radius:18px;
+ text-align:center;
+ color:white;
+ background:linear-gradient(135deg,#542b36,#8c5360);
+ border:1px solid #c5a36a;
 }
-
-.hero h1{
-font-size:30px;
-color:var(--gold);
-}
-
-.hero p{
-line-height:2.2;
-}
-
+.hero h1{font-size:25px;margin:0 0 15px;color:#f0d7a6}
+.hero p{font-size:14px;line-height:2}
 .btn{
-display:inline-block;
-background:var(--gold);
-color:#342329;
-border:0;
-padding:13px 23px;
-border-radius:4px;
-text-decoration:none;
-font:inherit;
-font-weight:bold;
-cursor:pointer;
+ display:inline-block;
+ background:#c5a36a;
+ color:#3e252a;
+ padding:12px 23px;
+ border-radius:25px;
+ font-weight:bold;
+ font-size:13px;
+ margin-top:10px;
+ border:0;
+ cursor:pointer;
 }
-
-.wrap{
-max-width:1100px;
-margin:auto;
-padding:20px;
+section{padding:20px 15px}
+.title{
+ text-align:center;
+ color:#542b36;
+ font-size:21px;
+ margin:15px 0 22px;
 }
-
-.section-title{
-color:var(--wine);
-border-bottom:2px solid var(--gold);
-padding-bottom:12px;
-margin-bottom:20px;
-}
-
-.filters{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-bottom:20px;
-}
-
-.filters button{
-background:white;
-border:1px solid var(--gold);
-color:var(--wine);
-padding:10px 18px;
-border-radius:4px;
-font:inherit;
-cursor:pointer;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:20px;
-}
-
-.card,.panel{
-background:white;
-border:1px solid #eee4d5;
-padding:17px;
-margin-bottom:20px;
-border-radius:5px;
-}
-
-.photo{
-height:175px;
-background:linear-gradient(135deg,#eee4d5,#f8f2e9);
-display:flex;
-align-items:center;
-justify-content:center;
-color:#8b7164;
-}
-
-.info h3{
-color:var(--wine);
-}
-
-.price{
-color:#a47b3d;
-font-weight:bold;
-margin:12px 0;
-}
-
-input,textarea{
-width:100%;
-padding:13px;
-border:1px solid #e6d9c8;
-margin:8px 0 15px;
-font:inherit;
-border-radius:4px;
-}
-
-.cart-line{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid #eee;
-}
-
-.notice{
-background:#faf6ef;
-padding:18px;
-line-height:2.5;
-overflow-wrap:anywhere;
-}
-
-.contact{
-position:fixed;
-bottom:15px;
-left:12px;
-display:flex;
-flex-direction:column;
-gap:10px;
-z-index:10;
-}
-
-.contact a{
-padding:12px 16px;
-border-radius:30px;
-color:white;
-text-decoration:none;
-font-weight:bold;
-}
-
-.whatsapp{background:#25D366}
-.call{background:var(--wine)}
-
-footer{
-background:var(--wine);
-color:white;
-text-align:center;
-padding:28px;
-line-height:2.3;
-border-top:4px solid var(--gold);
-}
-
-@media(max-width:600px){
-.brand{font-size:40px}
-.hero h1{font-size:23px}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="brand">KANI</div>
-<div class="subtitle">کانی شاپ شنو | انتخابی به زیبایی سلیقه شما</div>
-</header>
-
-<nav>
-<a href="#products">محصولات</a>
-<a href="#cart">سبد خرید</a>
-<a href="#checkout">ثبت سفارش</a>
-<a href="#about">درباره ما</a>
-</nav>
-
-<section class="hero">
-<h1>به دنیای شیک کانی خوش آمدید</h1>
-<p>زیبایی در انتخاب‌های شماست؛ مجموعه‌ای از کیف، کفش و پوشاک با سلیقه‌ای خاص.</p>
-<a class="btn" href="#products">مشاهده محصولات</a>
-</section>
-
-<main class="wrap">
-
-<section id="products">
-<h2 class="section-title">مجموعه محصولات KANI</h2>
-
-<div class="filters">
-<button onclick="filterProducts('همه')">همه محصولات</button>
-<button onclick="filterProducts('پوشاک')">پوشاک</button>
-<button onclick="filterProducts('کیف')">کیف</button>
-<button onclick="filterProducts('کفش')">کفش</button>
-</div>
-
-<div class="grid" id="productGrid"></div>
-</section>
-
-<section id="cart" class="panel">
-<h2 class="section-title">سبد خرید شما</h2>
-<div id="cartItems">سبد خرید خالی است.</div>
-<h3>مبلغ کل: <span id="total">۰</span> تومان</h3>
-</section>
-
-<section id="checkout" class="panel">
-<h2 class="section-title">ثبت سفارش و پرداخت</h2>
-
-<div class="notice">
-<b>صاحب کارت:</b> کانی روندی<br>
-<b>شماره کارت:</b><br>
-<span dir="ltr">6219861355609842</span>
-<br>
-<button class="btn" onclick="copyCard()">کپی شماره کارت</button>
-</div>
-
-<form id="orderForm">
-<label>نام و نام خانوادگی</label>
-<input id="customer" required>
-
-<label>شماره تماس</label>
-<input id="phone" required inputmode="tel">
-
-<label>آدرس کامل</label>
-<textarea id="address" required rows="3"></textarea>
-
-<label>توضیحات سفارش</label>
-<textarea id="notes" rows="2"></textarea>
-
-<button class="btn" type="submit">ارسال سفارش به واتساپ</button>
-</form>
-</section>
-
-<section id="about" class="panel">
-<h2 class="section-title">درباره کانی</h2>
-<p>کانی شاپ شنو؛ همراه شما برای انتخاب‌های خاص و دوست‌داشتنی.</p>
-<a class="btn" href="https://instagram.com/kani_shopshno" target="_blank" rel="noopener">اینستاگرام کانی</a>
-</section>
-
-</main>
-
-<div class="contact">
-<a class="whatsapp" href="https://wa.me/989148710540" target="_blank" rel="noopener">واتساپ 💬</a>
-<a class="call" href="tel:09148710540">تماس 📞</a>
-</div>
-
-<footer>
-KANI SHOP SHNO<br>
-کانی؛ انتخابی به زیبایی سلیقه شما
-</footer>
-
-<script>
-const WHATSAPP='989148710540';
-
-const PRODUCTS=[
-{id:1,name:'نمونه پوشاک',category:'پوشاک',price:0,desc:'محصول جدید کانی'},
-{id:2,name:'نمونه کیف',category:'کیف',price:0,desc:'محصول جدید کانی'},
-{id:3,name:'نمونه کفش',category:'کفش',price:0,desc:'محصول جدید کانی'}
-];
-
-let cart=[];
-try{
-cart=JSON.parse(localStorage.getItem('kaniCart'))||[];
-}catch(e){cart=[];}
-
-const toman=n=>Number(n).toLocaleString('fa-IR');
-
-function renderProducts(list=PRODUCTS){
-document.getElementById('productGrid').innerHTML=list.map(p=>`
-<article class="card">
-<div class="photo">تصویر محصول</div>
-<div class="info">
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class="price">${p.price>0?toman(p.price)+' تومان':'قیمت به‌زودی'}</div>
-<button class="btn" onclick="addToCart(${p.id})" ${p.price<=0?'disabled':''}>افزودن به سبد خرید</button>
-</div>
-</article>`).join('');
-}
-
-function filterProducts(cat){
-renderProducts(cat==='همه'?PRODUCTS:PRODUCTS.filter(p=>p.category===cat));
-}
-
-function saveCart(){
-localStorage.setItem('kaniCart',JSON.stringify(cart));
-}
-
-function addToCart(id){
-const p=PRODUCTS.find(x=>x.id===id);
-if(!p||p.price<=0)return;
-const item=cart.find(x=>x.id===id);
-if(item)item.qty++;
-else cart.push({...p,qty:1});
-renderCart();
-}
-
-function changeQty(id,delta){
-const item=cart.find(x=>x.id===id);
-if(item)item.qty+=delta;
-cart=cart.filter(x=>x.qty>0);
-renderCart();
-}
-
-function renderCart(){
-document.getElementById('cartItems').innerHTML=cart.length?
-cart.map(p=>`
-<div class="cart-line">
-<span>${p.name} × ${toman(p.qty)}</span>
-<span>${toman(p.price*p.qty)} تومان
-<button onclick="changeQty(${p.id},-1)">−</button>
-<button onclick="changeQty(${p.id},1)">+</button>
-</span>
-</div>`).join(''):'سبد خرید خالی است.';
-
-document.getElementById('total').textContent=
-toman(cart.reduce((s,p)=>s+p.price*p.qty,0));
-
-saveCart();
-}
-
-function copyCard(){
-const card='6219861355609842';
-const box=document.createElement('textarea');
-box.value=card;
-document.body.appendChild(box);
-box.select();
-document.execCommand('copy');
-box.remove();
-alert('شماره کارت کپی شد.');
-}
-
-document.getElementById('orderForm').addEventListener('submit',e=>{
-e.preventDefault();
-
-if(!cart.length){
-alert('ابتدا محصولی انتخاب کنید.');
-return;
-}
-
-const lines=cart.map(p=>
-`${p.name} × ${p.qty} = ${toman(p.price*p.qty)} تومان`
-).join('\n');
-
-const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-
-const msg=`سلام، سفارش جدید از کانی شاپ شنو
-
-نام: ${document.getElementById('customer').value}
-تماس: ${document.getElementById('phone').value}
-آدرس: ${document.getElementById('address').value}
-
-محصولات:
-${lines}
-
-مبلغ کل: ${toman(total)} تومان
-
-توضیحات:
-${document.getElementById('notes').value}`;
-
-window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
-});
-
-renderProducts();
-renderCart();
-</script>
-
-</body>
-</html>
+.title:after
