@@ -2,64 +2,74 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KANI | کانی شاپ شنو</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANI | بوتیک لوکس کانی</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#faf6ef;color:#542b36;text-align:center}
-header{background:#542b36;color:#e4c58c;padding:35px 10px}
-.logo{font-size:45px;font-family:Georgia,serif;letter-spacing:5px}
-header p{font-size:14px}
-nav{background:white;padding:15px;position:sticky;top:0}
-nav a{color:#542b36;text-decoration:none;margin:8px;font-size:13px}
-.hero{margin:20px 12px;padding:35px 15px;background:#713c49;color:white;border:1px solid #c5a36a;border-radius:18px}
-.hero h2{color:#e4c58c}
-section{padding:20px 12px}
-h2{color:#542b36}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.box{background:white;border:1px solid #e3cda9;border-radius:15px;padding:22px 10px}
-.icon{font-size:38px}
-button,.btn{display:inline-block;background:#542b36;color:white;border:0;border-radius:25px;padding:12px 20px;text-decoration:none;font-family:Tahoma;margin:8px}
-.info{background:white;border:1px solid #c5a36a;border-radius:15px;padding:20px;line-height:2}
-footer{background:#542b36;color:#e4c58c;padding:25px;margin-top:25px}
-.floating{position:fixed;bottom:15px;left:10px;display:flex;flex-direction:column;gap:8px}
-.floating a{padding:12px;color:white;text-decoration:none;border-radius:25px;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
+:root{
+ --cream:#f8f5ef;
+ --white:#fffefa;
+ --brown:#49362b;
+ --gold:#bd9b65;
+ --lightgold:#e5d2ad;
+ --text:#5d5147;
+}
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
 
-<header>
-<div class="logo">KANI</div>
-<p>کانی شاپ شنو</p>
-<p>فروشگاه آنلاین کیف، کفش و پوشاک</p>
-</header>
-
-<nav>
-<a href="#home">خانه</a>
-<a href="#categories">دسته‌بندی</a>
-<a href="#contact">تماس با ما</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>به دنیای زیبای کانی خوش آمدید</h2>
-<p>بعد از مدتی دوباره در کنار شما هستیم.</p>
-<p>انتخابی زیبا برای سلیقه خاص شما</p>
-<a class="btn" href="#categories">مشاهده محصولات</a>
-</div>
-
-<section id="categories">
-<h2>دسته‌بندی محصولات</h2>
-<div class="grid">
-<div class="box"><div class="icon">👗</div><h3>پوشاک</h3></div>
-<div class="box"><div class="icon">👜</div><h3>کیف</h3></div>
-<div class="box"><div class="icon">👟</div><h3>کفش</h3></div>
-</div>
-</section>
-
-<section id="contact">
-<h2>ارتباط با ما</h2>
-<div class="info">
-<p>شماره تماس: 09148710540</p>
-<p>شماره کارت:</p>
-<strong
+.top{
+ background:#49362b;
+ color:#f0dfc0;
+ text-align:center;
+ padding:9px;
+ font-size:11px;
+ letter-spacing:1px;
+}
+header{
+ text-align:center;
+ padding:30px 10px 24px;
+ background:#fffefa;
+}
+.logo{
+ font-family:Georgia,serif;
+ font-size:53px;
+ letter-spacing:8px;
+ color:#a98750;
+ font-weight:bold;
+}
+.brand{
+ font-size:13px;
+ letter-spacing:3px;
+ color:#776457;
+ margin-top:10px;
+}
+.line{
+ width:65px;
+ height:1px;
+ background:#bd9b65;
+ margin:17px auto 0;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:24px;
+ padding:16px 8px;
+ background:#fffefa;
+ border-top:1px solid #eee7dc;
+ border-bottom:1px solid #eee7dc;
+}
+nav a{
+ font-size:12px;
+ color:#49362b;
+}
+.hero{
+ margin:20px 12px;
+ min-height:300px;
+ border:1
